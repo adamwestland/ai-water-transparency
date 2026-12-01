@@ -101,22 +101,22 @@
   {
     "id": "meta",
     "name": "Meta (LLaMA)",
-    "sustainability_report_url": "https://sustainability.atmeta.com/2025-sustainability-report/",
+    "sustainability_report_url": "https://sustainability.atmeta.com/sustainability-report/",
     "disclosures": {
       "water_usage": {
         "status": "yes",
-        "detail": "Reports total water withdrawal (5,637 ML) and consumption (3,123 ML, 2,974 ML from data centers) for 2024 in its Environmental Data Index. Reports an annual data center WUE of 0.19 L/kWh.",
-        "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2025/10/Meta_2025-Environmental-Data-Index.pdf"
+        "detail": "Reports total water withdrawal (1,517 million gallons) and consumption (790 million gallons, 753 million gallons from data centers) for 2025 in the data tables of its 2026 Sustainability Report. Reports an annual data center WUE of 0.14 L/kWh.",
+        "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"
       },
       "energy_usage": {
         "status": "yes",
-        "detail": "Reports total electricity consumption (18.4M MWh in 2024) and a data center PUE of 1.08 in its Environmental Data Index.",
-        "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2025/10/Meta_2025-Environmental-Data-Index.pdf"
+        "detail": "Reports total electricity consumption (24.8M MWh in 2025) and a data center PUE of 1.08 in the data tables of its 2026 Sustainability Report.",
+        "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"
       },
       "per_facility_reporting": {
         "status": "yes",
-        "detail": "Publishes water withdrawal and electricity consumption for each data center (e.g., Prineville, OR: 328 ML withdrawn and 1.73M MWh consumed in 2024).",
-        "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2025/10/Meta_2025-Environmental-Data-Index.pdf"
+        "detail": "Publishes water withdrawal, water consumption and electricity consumption for each data center (e.g., Prineville, OR: 61 million gallons withdrawn, 38 million gallons consumed and 2.22M MWh of electricity used in 2025).",
+        "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"
       },
       "ai_specific_data": {
         "status": "partial",
@@ -125,11 +125,11 @@
       },
       "water_pledge": {
         "status": "yes",
-        "detail": "Set a goal to become water positive in 2030, restoring 200% of water consumed in high water stress regions and 100% in medium water stress regions. Reports restoring over 1.6B gallons in 2024.",
-        "source_url": "https://sustainability.atmeta.com/water/"
+        "detail": "Set a goal to become water positive in 2030, restoring 200% of water consumed in high water stress regions and 100% in medium water stress regions. Reports 2,906 million gallons of volumetric water restoration benefits in 2025.",
+        "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2026-12-01"
   },
   {
     "id": "anthropic",
@@ -224,11 +224,11 @@
       },
       "water_pledge": {
         "status": "partial",
-        "detail": "Stargate Community plan commits to prioritizing closed-loop or low-water cooling at Stargate campuses. No company-wide water positive or replenishment pledge published by OpenAI.",
-        "source_url": "https://openai.com/index/stargate-community/"
+        "detail": "National Community Compact commits to a water plan for each future campus OpenAI owns and operates, prioritizing closed-loop or low-water cooling, and to publishing site-level water and electricity use. No company-wide water positive or replenishment pledge published.",
+        "source_url": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure/"
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2026-12-01"
   },
   {
     "id": "xai",
