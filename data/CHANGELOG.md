@@ -1,5 +1,15 @@
 # Data Changelog
 
+## 2026-12-01
+
+Monthly change check. No status changes.
+
+Figure and source updates (no status change):
+- Meta: 2025 figures from the data tables of the 2026 Sustainability Report (published 2026-11-19): water withdrawal 1,517 million gallons, consumption 790 million gallons (753 from data centers), WUE 0.14 L/kWh, electricity 24.8M MWh, PUE 1.08, 2,906 million gallons of volumetric water restoration benefits. Meta now also publishes water consumption per data center. Units follow the report (million gallons) — [source](https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf)
+- OpenAI: water pledge detail now cites the National Community Compact (published 2026-11-05), which commits to a water plan per future campus, closed-loop or low-water cooling, and publishing site-level water and electricity use. Status stays partial: no water figures or replenishment pledge yet — [source](https://openai.com/index/setting-new-standard-responsible-ai-infrastructure/)
+
+Re-checked with no new primary source since their last update: Google, Microsoft, Amazon, Anthropic, Perplexity, xAI, Mistral, Cohere, Alibaba, Baidu, ByteDance, DeepSeek, Tencent.
+
 ## 2026-10-31
 
 Added 5 providers: Alibaba, Baidu, ByteDance, DeepSeek and Tencent. Dataset now covers 15 providers.
