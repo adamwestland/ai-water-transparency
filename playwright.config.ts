@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Smoke tests run against the production build (`npm run build` first),
 // served by scripts/serve-dist.mjs. See tests/smoke.spec.ts.
-const PORT = 4321;
+// Not 4321, which `astro dev` uses: a running dev server must never be mistaken for dist/.
+const PORT = 4329;
 
 export default defineConfig({
   testDir: 'tests',
@@ -11,7 +12,7 @@ export default defineConfig({
   retries: 0,
   reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: `http://127.0.0.1:${PORT}`,
     trace: 'off',
     launchOptions: {
       // Lets a machine with a preinstalled Chromium skip `playwright install`.
@@ -25,8 +26,8 @@ export default defineConfig({
   webServer: {
     command: `node scripts/serve-dist.mjs`,
     env: { PORT: String(PORT) },
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    url: `http://127.0.0.1:${PORT}`,
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });

@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const root = resolve('dist');
-const port = Number(process.env.PORT || 4321);
+const port = Number(process.env.PORT || 4329);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -47,5 +47,7 @@ createServer((req, res) => {
     return;
   }
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });
-  createReadStream(file).pipe(res);
-}).listen(port, () => console.log(`Serving dist/ at http://localhost:${port}`));
+  createReadStream(file)
+    .on('error', () => res.destroy())
+    .pipe(res);
+}).listen(port, '127.0.0.1', () => console.log(`Serving dist/ at http://127.0.0.1:${port}`));

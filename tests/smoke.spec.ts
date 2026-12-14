@@ -89,9 +89,11 @@ test('internal links resolve', async ({ page, request }) => {
 test('home lists every provider', async ({ page, isMobile }) => {
   await page.goto('/');
   if (isMobile) {
-    const cards = page.locator('article h2');
+    const cards = page.locator('main article');
     await expect(cards).toHaveCount(providers.length);
-    for (const p of providers) await expect(cards.filter({ hasText: p.name })).toBeVisible();
+    for (const p of providers) {
+      await expect(cards.getByRole('heading', { level: 2, name: p.name, exact: true })).toBeVisible();
+    }
   } else {
     const rows = page.locator('tr.provider-row');
     await expect(rows).toHaveCount(providers.length);
