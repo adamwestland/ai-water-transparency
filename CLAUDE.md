@@ -37,6 +37,7 @@ npm run preview      # Preview production build locally
 npm run validate     # Validate providers.json against schema
 npm run check-data   # Data-integrity checks; pass a base ref (e.g. -- origin/main) to check changed providers
 npm run check-links  # Check that every source URL still resolves (also runs weekly in CI)
+npm run test:smoke   # Playwright smoke tests against dist/ (run `npm run build` first)
 ```
 
 ## Tech Stack
@@ -46,7 +47,7 @@ npm run check-links  # Check that every source URL still resolves (also runs wee
 - MDX for methodology content
 - `data/providers.json` is imported at build time (fully static)
 - Cloudflare Pages hosts the `dist/` directory; `.github/workflows/deploy.yml` deploys on every push to `main`
-- GitHub Actions validates JSON schema, data integrity and the build on PR; Claude reviews PRs against `REVIEW.md` (advisory); a weekly Link Check workflow flags dead source URLs
+- GitHub Actions validates JSON schema, data integrity and the build on PR, and a `smoke` job loads every page of the built site in Playwright (desktop + mobile) and fails on JS errors, broken assets/links or missing providers; Claude reviews PRs against `REVIEW.md` (advisory); a weekly Link Check workflow flags dead source URLs
 
 ## Repo Structure
 
@@ -64,6 +65,7 @@ npm run check-links  # Check that every source URL still resolves (also runs wee
 - `CONTRIBUTING.md` -- How to submit updates (source URL required).
 - `REVIEW.md` -- Review policy for PRs (sourcing, neutrality, code).
 - `scripts/check-data.mjs` -- Data-integrity checks the schema can't express.
+- `tests/smoke.spec.ts` -- Playwright smoke tests (`playwright.config.ts`, served by `scripts/serve-dist.mjs`).
 - `scripts/check-links.mjs` -- Source link checker; `.github/workflows/link-check.yml` runs it weekly and opens a `link-check` issue for dead links.
 - `.claude/skills/data-refresh/` -- Procedure for the monthly data refresh.
 - `.claude/skills/dependabot-alerts/` -- Procedure for the weekly Dependabot alert run.
@@ -102,4 +104,4 @@ A monthly scheduled Claude session follows `.claude/skills/data-refresh/SKILL.md
 
 ## Scheduled Dependabot Run
 
-A weekly scheduled Claude session follows `.claude/skills/dependabot-alerts/SKILL.md`: it triages every open Dependabot alert and dependency PR and opens one verified fix PR when something is left unfixed. It never merges, dismisses alerts or pushes to `main`; a human merges after CI and review.
+A weekly scheduled Claude session follows `.claude/skills/dependabot-alerts/SKILL.md`: it merges green patch/minor Dependabot PRs (all checks, including `smoke`, must pass), triages every open Dependabot alert and dependency PR, and opens one verified fix PR when something is left unfixed. It never merges its own fix PRs or major bumps, dismisses alerts or pushes to `main`; a human merges those after CI and review.
