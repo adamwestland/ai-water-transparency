@@ -10,13 +10,15 @@ type Provider = { id: string; name: string };
 const providers: Provider[] = JSON.parse(readFileSync('data/providers.json', 'utf8'));
 const history: unknown[] = JSON.parse(readFileSync('data/history.json', 'utf8'));
 
-// Pages that must always exist. Every page in the sitemap is also checked.
-const REQUIRED_PAGES: Record<string, string> = {
-  '/': 'We think a public, cited record',
-  '/about/': 'Why this exists',
-  '/methodology/': 'Methodology',
-  '/data/': 'Data',
-  '/changes/': 'Changes',
+// Pages that must always exist, with text that must appear in their <main>
+// (the page's <h1>, or the home page's lede, which has no <h1>). Every page in
+// the sitemap is also checked.
+const REQUIRED_PAGES: Record<string, { h1?: string; text?: string }> = {
+  '/': { text: 'We think a public, cited record' },
+  '/about/': { h1: 'Why this exists' },
+  '/methodology/': { h1: 'Methodology' },
+  '/data/': { h1: 'Data' },
+  '/changes/': { h1: 'Changes' },
 };
 
 /** Fails the test on uncaught exceptions, console errors and failed same-origin requests. */
@@ -47,12 +49,15 @@ test('sitemap lists every required page', async ({ request }) => {
   for (const path of Object.keys(REQUIRED_PAGES)) expect(paths).toContain(path);
 });
 
-for (const [path, heading] of Object.entries(REQUIRED_PAGES)) {
+for (const [path, { h1, text }] of Object.entries(REQUIRED_PAGES)) {
   test(`${path} renders without errors`, async ({ page, baseURL }) => {
     const errors = watchForErrors(page, baseURL!);
     const res = await page.goto(path);
     expect(res?.status()).toBe(200);
-    await expect(page.getByText(heading, { exact: false }).first()).toBeVisible();
+    // Scoped to <main> so the header nav links ("Data", "Changes", ...) can't satisfy it.
+    const main = page.locator('main');
+    if (h1) await expect(main.getByRole('heading', { level: 1, name: h1, exact: true })).toBeVisible();
+    if (text) await expect(main.getByText(text)).toBeVisible();
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);
   });

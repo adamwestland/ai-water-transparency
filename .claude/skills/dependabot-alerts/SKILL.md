@@ -30,8 +30,12 @@ Merge a Dependabot PR only if all of these hold:
 
 - Every dependency it changes is a patch or minor bump: same major version, and for `0.x` versions the same minor (`0.4.1` → `0.4.3` qualifies, `0.4.x` → `0.5.0` does not). Read the versions from the title (`Bump <pkg> from <a> to <b>`) and, for grouped PRs, from every "Updates `<pkg>` from <a> to <b>" line in the body. If you can't parse a version, treat it as major.
 - It changes only `package.json` and/or `package-lock.json`.
-- Every check run on its head SHA concluded `success` (at least `validate`, `smoke` and `review`), and the Claude review left no unresolved finding marked Important.
+- Every check run on its head SHA concluded `success`, including `validate`, `smoke` and `review`. `review` is advisory elsewhere, but here a `neutral`, `skipped`, missing or still-running `review` means don't merge. The Claude review must also have left no unresolved finding marked Important.
+- Every new version was published to npm at least 3 days ago (`npm view <pkg>@<version> time --json`, or `npm view <pkg> time --json` and read that version's entry). A compromised release is usually caught and pulled within that window.
+- The `package-lock.json` diff adds no `"hasInstallScript": true` (no package gains an install/postinstall script) and adds no new packages, only version changes to existing ones.
 - It has no merge conflict, and no one asked for changes or wrote "hold", "wait" or "don't merge" on it.
+
+`smoke` proves the built site still renders; it can't tell whether a release is malicious. The release-age and install-script conditions are the guard for that, so never relax them.
 
 If it is behind `main` (`validate` is strict), first call `gh api -X PUT repos/adamwestland/ai-water-transparency/pulls/<n>/update-branch`. That re-runs CI on a new head, so subscribe to the PR's activity and merge only once every check on the new head is green.
 
