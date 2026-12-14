@@ -71,7 +71,7 @@ npm run validate
 For changes to the website code (components, layout, styling):
 - Follow the existing Astro + Tailwind patterns
 - Keep it simple -- this is a static site, not a web app
-- Test locally with `npm run dev` and `npm run build`
+- Test locally with `npm run dev` and `npm run build`, then `npm run test:smoke` (first run: `npx playwright install chromium`)
 
 ## AI-Assisted Contributions
 

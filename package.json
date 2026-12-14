@@ -12,7 +12,8 @@
     "astro": "astro",
     "validate": "ajv validate -s data/schema.json -d data/providers.json && ajv validate -s data/history.schema.json -d data/history.json",
     "check-data": "node scripts/check-data.mjs",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "test:smoke": "playwright test"
   },
   "dependencies": {
     "@astrojs/mdx": "7.0.8",
@@ -24,6 +25,7 @@
     "vite": "7.3.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@tailwindcss/typography": "^0.5.19",
     "ajv-cli": "^5.0.0"
   },
