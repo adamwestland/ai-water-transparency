@@ -1,0 +1,80 @@
+---
+name: dependabot-alerts
+description: Triage every open Dependabot alert and Dependabot PR in this repo and open one verified fix PR. Used by the weekly scheduled security run and for manual runs.
+---
+
+# Dependabot alerts
+
+Read `CLAUDE.md` first. This procedure only touches dependencies: `package.json` and `package-lock.json`. It never touches `data/`.
+
+The repo is `adamwestland/ai-water-transparency`. Use `gh api` (REST) for everything on GitHub.
+
+## 1. Take stock
+
+```bash
+gh api 'repos/adamwestland/ai-water-transparency/dependabot/alerts?state=open&per_page=100' \
+  --jq '.[] | [.number, .security_advisory.severity, .dependency.package.name, .dependency.relationship, .security_vulnerability.vulnerable_version_range, (.security_vulnerability.first_patched_version.identifier // "none"), .security_advisory.ghsa_id, .security_advisory.summary] | @tsv'
+gh api 'repos/adamwestland/ai-water-transparency/pulls?state=open&per_page=100' \
+  --jq '.[] | [.number, .user.login, .head.ref, .title] | @tsv'
+```
+
+For each open PR that touches dependencies (Dependabot's `dependabot/*` branches, earlier `security/*` or `claude/*` fix PRs), note which alerts it fixes and whether its checks pass (`gh api repos/.../commits/<head sha>/check-runs`).
+
+If there are no open alerts, stop: no PR. Report "no open alerts" and list any dependency PRs that are still open and waiting on a merge.
+
+## 2. Decide what needs a new PR
+
+- An alert already fixed by an open PR whose checks pass, and which is up to date with `main`, needs nothing new. Report it as "waiting on merge" with the PR link.
+- Everything else gets fixed in this run's PR. If an open PR fixes only part of the set, or is stale, your PR supersedes it: cover its alerts too and write "Supersedes #N" in the body.
+- Do not push to branches you did not create (Dependabot's or earlier sessions'), and do not close or comment on them. Adam closes superseded PRs; Dependabot closes its own once the alert is resolved on `main`.
+
+## 3. Fix
+
+Branch from the latest `main`. Run `npm ci` first. For each alert, find the path with `npm ls <package>` and apply the smallest fix that reaches the first patched version:
+
+1. **Direct dependency:** bump it in `package.json` to the patched version (this repo pins `astro`, `vite` and `@astrojs/mdx` exactly; keep them pinned).
+2. **Transitive, parent's range already allows the patch:** `npm update <package>` and confirm the lockfile moved.
+3. **Transitive, parent's range doesn't allow it:** first check whether a newer parent release allows it and bump the parent. Otherwise add or bump an entry in `package.json` `overrides`, scoped to the parent when only one parent needs it (see the existing `ajv-cli` → `glob` entry). Pin overrides to an exact version.
+
+Rules:
+
+- Never run `npm audit fix --force`, and never take a major version bump of a direct dependency or an override that crosses a major version of the parent's declared range without saying so in the PR's "For review" list, with what you checked.
+- If an alert has no patched version, don't work around it. List it under "No fix available" with the advisory link.
+- Never dismiss an alert. Dismissing is Adam's call.
+- Leave existing overrides alone unless one is the fix. If you notice an override that is no longer needed, mention it under "For review" instead of removing it.
+
+## 4. Verify
+
+All of these must pass before you push:
+
+```bash
+npm ci
+npm ls <each fixed package>   # resolved version is at or above first_patched_version
+npm audit                     # note anything left, with severity
+npm run validate
+npm run check-data -- origin/main
+npm run build
+```
+
+Open `dist/index.html` and one other page and check they are non-empty.
+
+`npm audit` can list advisories Dependabot hasn't raised yet. Report them under "Also seen in npm audit", and fix them in the same PR only when the fix is a patch or minor bump; otherwise leave them for review.
+
+## 5. Open the PR
+
+Push to your `claude/` branch and open a PR using `.github/PULL_REQUEST_TEMPLATE.md` ("Type of change": Other, dependency security fixes).
+
+- Title: `fix(deps): Dependabot alerts YYYY-MM-DD (<packages>)`
+- Body: a table of every open alert (number, package, severity, GHSA, before → after version, how it was fixed or which PR fixes it), then "Supersedes", "For review", "No fix available" and "Also seen in npm audit" sections (omit empty ones), then the verification commands and their results.
+- Assign `adamwestland` and request their review.
+
+Watch the PR. Fix CI failures and answer review comments. Leave the merge to Adam.
+
+## Report
+
+Whether or not you opened a PR, end with a short report: open alerts by severity, what this run fixed (PR link), what is waiting on merge (PR links), and anything that needs Adam's decision.
+
+## Never
+
+- Merge a PR, push to `main`, dismiss an alert, or change repo or Dependabot settings.
+- Edit `data/`, `.github/workflows/`, `scripts/` or this skill as part of a run. Propose those in a separate PR.
