@@ -30,7 +30,7 @@ Merge a Dependabot PR only if all of these hold:
 
 - Every dependency it changes is a patch or minor bump: same major version, and for `0.x` versions the same minor (`0.4.1` → `0.4.3` qualifies, `0.4.x` → `0.5.0` does not). Read the versions from the title (`Bump <pkg> from <a> to <b>`) and, for grouped PRs, from every "Updates `<pkg>` from <a> to <b>" line in the body. If you can't parse a version, treat it as major.
 - It changes only `package.json` and/or `package-lock.json`.
-- Every check run on its head SHA concluded `success`, including `validate`, `smoke` and `review`. `review` is advisory elsewhere, but here a `neutral`, `skipped`, missing or still-running `review` means don't merge. The Claude review must also have left no unresolved finding marked Important.
+- `validate` and `smoke` concluded `success` on its head SHA, and no other check run on it is failing or still running. The Claude `review` job is skipped on Dependabot PRs (secrets aren't available to them), so a `skipped` or missing `review` is expected. If `review` did run, it must be `success` with no unresolved finding marked Important. Either way, read the PR diff yourself before merging: it should contain only the version changes the title and body describe.
 - Every new version was published to npm at least 3 days ago (`npm view <pkg>@<version> time --json`, or `npm view <pkg> time --json` and read that version's entry). A compromised release is usually caught and pulled within that window.
 - The `package-lock.json` diff adds no `"hasInstallScript": true` (no package gains an install/postinstall script) and adds no new packages, only version changes to existing ones.
 - It has no merge conflict, and no one asked for changes or wrote "hold", "wait" or "don't merge" on it.
