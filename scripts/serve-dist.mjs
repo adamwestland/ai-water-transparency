@@ -4,7 +4,7 @@
 // the way Cloudflare Pages does: /path/ -> /path/index.html.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const root = resolve('dist');
 const port = Number(process.env.PORT || 4321);
@@ -24,9 +24,14 @@ const TYPES = {
 };
 
 function resolveFile(urlPath) {
-  const path = normalize(decodeURIComponent(urlPath));
+  let path;
+  try {
+    path = normalize(decodeURIComponent(urlPath));
+  } catch {
+    return null; // malformed %-escape
+  }
   const file = join(root, path);
-  if (!file.startsWith(root)) return null;
+  if (file !== root && !file.startsWith(root + sep)) return null;
   for (const candidate of [file, join(file, 'index.html'), `${file}.html`]) {
     try {
       if (statSync(candidate).isFile()) return candidate;

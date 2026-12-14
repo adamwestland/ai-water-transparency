@@ -104,4 +104,4 @@ A monthly scheduled Claude session follows `.claude/skills/data-refresh/SKILL.md
 
 ## Scheduled Dependabot Run
 
-A weekly scheduled Claude session follows `.claude/skills/dependabot-alerts/SKILL.md`: it triages every open Dependabot alert and dependency PR and opens one verified fix PR when something is left unfixed. It never merges, dismisses alerts or pushes to `main`; a human merges after CI and review.
+A weekly scheduled Claude session follows `.claude/skills/dependabot-alerts/SKILL.md`: it merges green patch/minor Dependabot PRs (all checks, including `smoke`, must pass), triages every open Dependabot alert and dependency PR, and opens one verified fix PR when something is left unfixed. It never merges its own fix PRs or major bumps, dismisses alerts or pushes to `main`; a human merges those after CI and review.
