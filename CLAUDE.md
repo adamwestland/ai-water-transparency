@@ -66,6 +66,7 @@ npm run check-links  # Check that every source URL still resolves (also runs wee
 - `scripts/check-data.mjs` -- Data-integrity checks the schema can't express.
 - `scripts/check-links.mjs` -- Source link checker; `.github/workflows/link-check.yml` runs it weekly and opens a `link-check` issue for dead links.
 - `.claude/skills/data-refresh/` -- Procedure for the monthly data refresh.
+- `.claude/skills/dependabot-alerts/` -- Procedure for the weekly Dependabot alert run.
 
 ## Updating the Dataset
 
@@ -98,3 +99,7 @@ When updating `data/providers.json`:
 ## Scheduled Data Refresh
 
 A monthly scheduled Claude session follows `.claude/skills/data-refresh/SKILL.md`: a change check most months and a full re-verification in January, April, July and October. It opens a PR only when something changed. It never merges or pushes to `main`; a human merges after CI and review.
+
+## Scheduled Dependabot Run
+
+A weekly scheduled Claude session follows `.claude/skills/dependabot-alerts/SKILL.md`: it triages every open Dependabot alert and dependency PR and opens one verified fix PR when something is left unfixed. It never merges, dismisses alerts or pushes to `main`; a human merges after CI and review.
