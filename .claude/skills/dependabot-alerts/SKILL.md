@@ -30,7 +30,7 @@ If there are no open alerts, stop: no PR. Report "no open alerts" and list any d
 
 ## 3. Fix
 
-Branch from the latest `main`. Run `npm ci` first. For each alert, find the path with `npm ls <package>` and apply the smallest fix that reaches the first patched version:
+Branch from the latest `main`. Run `npm ci` first. Write `package-lock.json` with npm 11 (`npx -y npm@11 install ...`), the version that wrote the current lockfile: npm 10 strips its `"libc"` fields. The lockfile diff should touch only the packages you fixed. For each alert, find the path with `npm ls <package>` and apply the smallest fix that reaches the first patched version:
 
 1. **Direct dependency:** bump it in `package.json` to the patched version (this repo pins `astro`, `vite` and `@astrojs/mdx` exactly; keep them pinned).
 2. **Transitive, parent's range already allows the patch:** `npm update <package>` and confirm the lockfile moved.
@@ -41,7 +41,7 @@ Rules:
 - Never run `npm audit fix --force`, and never take a major version bump of a direct dependency or an override that crosses a major version of the parent's declared range without saying so in the PR's "For review" list, with what you checked.
 - If an alert has no patched version, don't work around it. List it under "No fix available" with the advisory link.
 - Never dismiss an alert. Dismissing is Adam's call.
-- Leave existing overrides alone unless one is the fix. If you notice an override that is no longer needed, mention it under "For review" instead of removing it.
+- Leave existing overrides alone unless one is the fix. If you notice an override that is no longer needed, mention it under "For review" instead of removing it. Known one: `overrides.svgo` (css-select 7, css-what 8.1.0) can go once svgo itself depends on css-what 8.1.0 or later.
 
 ## 4. Verify
 
