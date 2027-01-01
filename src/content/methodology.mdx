@@ -7,13 +7,13 @@ description: How the AI Water Transparency Report tracks and verifies provider d
 
 We track five dimensions of public disclosure for each AI provider. These are the questions we ask of every company that runs or relies on data center infrastructure to serve AI models:
 
-1. **Water Usage** -- Does the provider publish total water consumption figures? This includes annual totals, water use effectiveness (WUE) metrics, and trends over time. Example: Google reports consuming 10.9 billion gallons of water in 2025, with figures for each data center location ([Google 2026 Environmental Report](https://sustainability.google/reports/google-2026-environmental-report/)).
+1. **Water Usage** -- Does the provider publish total water consumption figures? This includes annual totals, water use effectiveness (WUE) metrics, and trends over time. Example: Google reports consuming 10.9 billion gallons of water in 2025, with figures for each data center location ([Google 2026 Environmental Report](https://sustainability.google/reports/google-2026-environmental-report/), page 35 of the PDF).
 
 2. **Energy Usage** -- Does the provider publish total energy consumption and data center efficiency metrics? This includes Power Usage Effectiveness (PUE), total electricity consumed, and renewable energy percentages.
 
 3. **Per-Facility Data** -- Does the provider break down water and energy figures by individual facility? Aggregate numbers can obscure facility-level impacts on local water supplies. A data center consuming 1 billion gallons in a water-stressed region is a different story from the same usage in a water-abundant area.
 
-4. **AI-Specific Data** -- Does the provider publish water or energy data specific to AI workloads? Most providers report total data center resource use, which includes email, cloud storage, streaming, and everything else. Two providers in our dataset -- Google and Mistral -- have published per-query water estimates for an AI model ([Google Cloud Blog, 2025](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/); [Mistral, 2025](https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai)).
+4. **AI-Specific Data** -- Does the provider publish water or energy data specific to AI workloads? Most providers report total data center resource use, which includes email, cloud storage, streaming, and everything else. Four providers in our dataset -- Google, Microsoft, Mistral and OpenAI -- have published per-query water estimates ([Google Cloud Blog, 2025](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/); [Microsoft, 2026](https://www.microsoft.com/en-us/microsoft-cloud/blog/2026/06/15/scaling-ai-with-8-to-20x-energy-efficiency/); [Mistral, 2025](https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai); [OpenAI, 2026](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf)).
 
 5. **Water Pledge** -- Has the provider made a public commitment to water replenishment, water positivity, or similar water stewardship goals? We track the existence and specifics of the commitment, not whether it's been achieved.
 
@@ -78,7 +78,7 @@ Water is the overlooked dimension of AI's environmental impact. Carbon emissions
 
 - **Two-thirds of data centers built since 2022 are in water-stressed regions.** The boom in AI-driven construction is disproportionately concentrated where water is already scarce. (World Resources Institute, 2025)
 
-- **Google consumed 8.1 billion gallons of water in 2024, up 88% since 2019.** Google is the most transparent provider in our dataset -- and even their disclosures show a steep upward trend driven by AI workloads. ([Google 2024 Environmental Report](https://sustainability.google/reports/google-2024-environmental-report/))
+- **Google consumed 10.9 billion gallons of water in 2025, up 34% from 2024.** ([Google 2026 Environmental Report](https://sustainability.google/reports/google-2026-environmental-report/), page 35 of the PDF)
 
 This information exists. It's scattered across sustainability reports, SEC filings, and academic papers. No one had assembled it into a single, maintained, citable reference. That's what this project does.
 
@@ -95,6 +95,8 @@ The following primary sources are cited in the dataset and this methodology:
 | Google, 2026 | *Google 2026 Environmental Report* (2025 data). [sustainability.google](https://sustainability.google/reports/google-2026-environmental-report/) |
 | Google Cloud Blog, 2025 | "Measuring the Environmental Impact of AI Inference." [cloud.google.com](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference/) |
 | Microsoft, 2026 | *Microsoft 2026 Environmental Sustainability Report* and Environmental Data Fact Sheet (FY25 data). [microsoft.com](https://www.microsoft.com/en-us/corporate-responsibility/topics/sustainability/report/) |
+| Microsoft, 2026 | "Scaling AI with 8 to 20x energy efficiency." Microsoft Cloud Blog, June 15, 2026. [microsoft.com](https://www.microsoft.com/en-us/microsoft-cloud/blog/2026/06/15/scaling-ai-with-8-to-20x-energy-efficiency/) |
+| OpenAI, 2026 | "Inference Water and Energy Use." Technical report, December 9, 2026. [openai.com](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) |
 | Amazon, 2026 | *Amazon 2025 Sustainability Report, AWS Summary* (2025 data). [sustainability.aboutamazon.com](https://sustainability.aboutamazon.com/2025-aws-summary.pdf) |
 | Meta, 2026 | *Meta 2026 Sustainability Report*, including its data tables (2025 data). [sustainability.atmeta.com](https://sustainability.atmeta.com/sustainability-report/) |
 | Alibaba, 2026 | *Alibaba Group 2026 Environmental, Social and Governance Report* (FY2026 data). [hkexnews.hk](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800880.pdf) |
