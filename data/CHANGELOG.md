@@ -1,5 +1,25 @@
 # Data Changelog
 
+## 2027-01-01
+
+Quarterly full re-verification of all 15 providers. Every provider's `last_updated` is now 2027-01-01.
+
+Status changes:
+- OpenAI `ai_specific_data`: partial → yes. A technical report (published 2026-12-09) gives per-query electricity and onsite water for ChatGPT and Codex in July 2026, plus U.S. water for electricity generation, with methodology — [source](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf)
+- Microsoft `per_facility_reporting`: no → partial. Table 15 of the 2026 Environmental Data Fact Sheet (July 2026) publishes FY25 electricity consumption and water withdrawal for 29 locations of Microsoft-owned datacenters at metropolitan-area level. The table was already in the fact sheet at the 2026-10-30 refresh and was missed then — [source](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf)
+- Microsoft `ai_specific_data`: no → partial. A post (published 2026-06-15) on a Microsoft research study gives modeled per-query estimates of 0.16 to 0.60 Wh and 0.0 to 0.067 ml of cooling water. These are not measurements of Copilot or OpenAI workloads — [source](https://www.microsoft.com/en-us/microsoft-cloud/blog/2026/06/15/scaling-ai-with-8-to-20x-energy-efficiency/)
+- Mistral `energy_usage`: yes → no. Correction: the cited lifecycle analysis publishes greenhouse gas emissions, water and resource depletion, but no energy figure — [source](https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai)
+
+Figure and source updates (no status change):
+- OpenAI: water, energy, per-facility and water pledge details now use the December 2026 publication in place of the June 2025 CEO blog post — [post](https://openai.com/index/how-much-water-and-electricity-does-ai-use/), [technical report](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf)
+- xAI: water pledge detail records that work on the Memphis wastewater recycling plant was reported as resuming in December 2026. Press source; no primary document was reachable — [source](https://www.wsmv.com/2026/12/22/work-resumes-spacexsis-graywater-recycling-plant-southwest-memphis/). Water and energy details reworded to match what the cited page says — [source](https://www.protectouraquifer.org/issues/xai-supercomputer)
+- Anthropic: per-facility and water pledge details now cite its data center announcements — [Fluidstack sites](https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure), [data center commitments](https://www.anthropic.com/news/covering-electricity-price-increases)
+- Mistral: per-facility detail now cites Mistral's own page in place of a page that could not be opened — [source](https://mistral.ai/news/mistral-compute)
+- Cohere: per-facility detail now has a source — [Government of Canada statement](https://ised-isde.canada.ca/site/strategic-environmental-assessment/en/strategic-response-fund-cohere-compute-expansion-project-public-statement)
+- Perplexity: energy detail no longer names cloud providers that the cited page does not mention — [source](https://aws.amazon.com/solutions/case-studies/perplexity-bedrock-case-study/)
+
+Re-verified with no change to statuses or figures: Google, Amazon, Meta, Alibaba, Baidu, ByteDance, DeepSeek, Tencent.
+
 ## 2026-12-01
 
 Monthly change check. No status changes.

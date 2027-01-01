@@ -634,5 +634,41 @@
     "from": null,
     "to": "partial",
     "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901285.pdf"
+  },
+  {
+    "date": "2027-01-01",
+    "provider": "microsoft",
+    "dimension": "per_facility_reporting",
+    "from": "no",
+    "to": "partial",
+    "source_url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+    "note": "The 2026 Environmental Data Fact Sheet publishes FY25 electricity consumption and water withdrawal for 29 locations of Microsoft-owned datacenters at metropolitan-area level."
+  },
+  {
+    "date": "2027-01-01",
+    "provider": "microsoft",
+    "dimension": "ai_specific_data",
+    "from": "no",
+    "to": "partial",
+    "source_url": "https://www.microsoft.com/en-us/microsoft-cloud/blog/2026/06/15/scaling-ai-with-8-to-20x-energy-efficiency/",
+    "note": "A June 2026 post on a Microsoft research study publishes modeled per-query electricity and cooling water estimates for large language models."
+  },
+  {
+    "date": "2027-01-01",
+    "provider": "openai",
+    "dimension": "ai_specific_data",
+    "from": "partial",
+    "to": "yes",
+    "source_url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+    "note": "A December 2026 technical report publishes per-query electricity and water figures for ChatGPT and Codex with a methodology."
+  },
+  {
+    "date": "2027-01-01",
+    "provider": "mistral",
+    "dimension": "energy_usage",
+    "from": "yes",
+    "to": "no",
+    "source_url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai",
+    "note": "On re-verification, the cited lifecycle analysis publishes greenhouse gas emissions, water and resource depletion but no energy figure."
   }
 ]

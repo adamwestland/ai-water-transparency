@@ -30,7 +30,7 @@
         "source_url": "https://sustainability.google/reports/google-2026-environmental-report/"
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "microsoft",
@@ -48,14 +48,14 @@
         "source_url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
       },
       "per_facility_reporting": {
-        "status": "no",
-        "detail": "Publishes datacenter PUE and WUE for three broad regions (Americas, Asia Pacific, EMEA) but not water or energy figures for individual facilities.",
-        "source_url": "https://datacenters.microsoft.com/sustainability/efficiency/"
+        "status": "partial",
+        "detail": "Publishes FY25 electricity consumption and water withdrawal for 29 locations of Microsoft-owned datacenters, defined as metropolitan areas (e.g., Phoenix, AZ: 981 ML withdrawn and 954,206 MWh), but not figures for individual datacenters.",
+        "source_url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
       },
       "ai_specific_data": {
-        "status": "no",
-        "detail": "Does not publish measured water or energy figures for its AI workloads. The FY25 report cites Microsoft research that optimized large-scale inference can use under one watt-hour per query, but gives no figures for Copilot or OpenAI workloads.",
-        "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/topics/sustainability/report/"
+        "status": "partial",
+        "detail": "Publishes modeled estimates of 0.16 to 0.60 Wh of electricity and 0.0 to 0.067 ml of cooling water for a typical query to some of the largest large language models, based on a Microsoft research study. Does not publish measured totals or averages for Copilot or OpenAI workloads.",
+        "source_url": "https://www.microsoft.com/en-us/microsoft-cloud/blog/2026/06/15/scaling-ai-with-8-to-20x-energy-efficiency/"
       },
       "water_pledge": {
         "status": "yes",
@@ -63,7 +63,7 @@
         "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/topics/sustainability/report/"
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "amazon",
@@ -96,7 +96,7 @@
         "source_url": "https://sustainability.aboutamazon.com/natural-resources/water"
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "meta",
@@ -129,7 +129,7 @@
         "source_url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"
       }
     },
-    "last_updated": "2026-12-01"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "anthropic",
@@ -138,18 +138,18 @@
     "disclosures": {
       "water_usage": {
         "status": "no",
-        "detail": "No sustainability report or water usage data published as of October 2026.",
+        "detail": "No sustainability report or water usage data published as of January 2027.",
         "source_url": null
       },
       "energy_usage": {
         "status": "no",
-        "detail": "No energy consumption data published. Relies on AWS and Google Cloud infrastructure.",
+        "detail": "No energy consumption data published. Uses compute from cloud providers including Amazon and Google Cloud.",
         "source_url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services"
       },
       "per_facility_reporting": {
         "status": "no",
-        "detail": "Not applicable — Anthropic does not operate its own data centers.",
-        "source_url": null
+        "detail": "No facility-level data published. Has announced data centers custom built for it with Fluidstack in Texas and New York.",
+        "source_url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure"
       },
       "ai_specific_data": {
         "status": "no",
@@ -158,11 +158,11 @@
       },
       "water_pledge": {
         "status": "no",
-        "detail": "No water-related sustainability commitments published.",
-        "source_url": null
+        "detail": "No water positive, replenishment or quantified water commitment published. States that its data center projects will address environmental impacts, including by deploying water-efficient cooling technologies.",
+        "source_url": "https://www.anthropic.com/news/covering-electricity-price-increases"
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "perplexity",
@@ -171,12 +171,12 @@
     "disclosures": {
       "water_usage": {
         "status": "no",
-        "detail": "No sustainability report or water usage data published as of October 2026.",
+        "detail": "No sustainability report or water usage data published as of January 2027.",
         "source_url": null
       },
       "energy_usage": {
         "status": "no",
-        "detail": "No energy consumption data published. Relies on third-party cloud infrastructure (AWS, Azure, CoreWeave).",
+        "detail": "No energy consumption data published. Trains and runs models on Amazon Web Services.",
         "source_url": "https://aws.amazon.com/solutions/case-studies/perplexity-bedrock-case-study/"
       },
       "per_facility_reporting": {
@@ -195,7 +195,7 @@
         "source_url": null
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "openai",
@@ -204,31 +204,31 @@
     "disclosures": {
       "water_usage": {
         "status": "partial",
-        "detail": "CEO disclosed ~0.3 ml direct water per average ChatGPT query (mid-2025), but no total water consumption figures or methodology published. Excludes indirect water from electricity generation.",
-        "source_url": "https://blog.samaltman.com/the-gentle-singularity"
+        "detail": "Reports water consumed at the data center per ChatGPT and Codex query for July 2026 (median 0.002 ml, average 0.97 ml) and, for U.S. sites, water consumed to generate the electricity (median 0.91 ml, average 11 ml). No total water consumption figure published.",
+        "source_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
       },
       "energy_usage": {
         "status": "partial",
-        "detail": "CEO disclosed ~0.34 Wh per average ChatGPT query (mid-2025). No total energy consumption figures published. Runs on Microsoft Azure infrastructure.",
-        "source_url": "https://blog.samaltman.com/the-gentle-singularity"
+        "detail": "Reports electricity per ChatGPT and Codex query for July 2026 (median 0.33 Wh, average 2.9 Wh). No total energy consumption or PUE figures published.",
+        "source_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
       },
       "per_facility_reporting": {
         "status": "no",
-        "detail": "Does not operate its own data centers (runs on Microsoft Azure). No facility-level data published. Stargate project campuses are under construction.",
-        "source_url": "https://openai.com/index/five-new-stargate-sites/"
+        "detail": "States that it does not own the data centers that serve ChatGPT and Codex, which are operated by cloud providers. Publishes no water or energy figures for individual facilities.",
+        "source_url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
       },
       "ai_specific_data": {
-        "status": "partial",
-        "detail": "Published per-query energy and water estimates for ChatGPT via CEO statement, but figures are unverified, exclude training costs, and definition of 'average query' is unclear.",
-        "source_url": "https://blog.samaltman.com/the-gentle-singularity"
+        "status": "yes",
+        "detail": "Published a technical report on ChatGPT and Codex queries in July 2026: median 0.33 Wh of electricity, 0.002 ml of onsite water and, for U.S. sites, 0.91 ml of water for electricity generation. Covers just over a quarter of its inference capacity and excludes API traffic; pretraining energy for one model is reported separately.",
+        "source_url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
       },
       "water_pledge": {
         "status": "partial",
-        "detail": "National Community Compact commits to a water plan for each future campus OpenAI owns and operates, prioritizing closed-loop or low-water cooling, and to publishing site-level water and electricity use. No company-wide water positive or replenishment pledge published.",
-        "source_url": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure/"
+        "detail": "Commits to a custom water plan and public water-use reporting for each future data center it owns and operates, and states an aim to become water positive within the first five years of operations at its Milam County, Texas campus. No company-wide water positive or replenishment pledge published.",
+        "source_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
       }
     },
-    "last_updated": "2026-12-01"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "xai",
@@ -237,13 +237,13 @@
     "disclosures": {
       "water_usage": {
         "status": "no",
-        "detail": "No water usage data published. Memphis Colossus facility draws ~1.3M gallons/day from the aquifer per reporting by environmental groups, but xAI has not disclosed figures itself.",
+        "detail": "No water usage data published. The environmental group Protect Our Aquifer reports that the local utility agreed to supply the Memphis facility with 1.3M gallons of drinking water per day until a water reuse plant is built, and that the demand figure has since grown to 5.7M gallons per day; xAI has not disclosed figures itself.",
         "source_url": "https://www.protectouraquifer.org/issues/xai-supercomputer"
       },
       "energy_usage": {
         "status": "no",
-        "detail": "No energy consumption data published. Operates its own data centers with gas turbines and battery storage, but has not disclosed total energy usage.",
-        "source_url": "https://www.datacenterdynamics.com/en/news/elon-musk-xai-gas-turbines-memphis/"
+        "detail": "No energy consumption data published. The environmental group Protect Our Aquifer reports that the power requested for the first Memphis facility grew from 150 MW to 300 MW; xAI has not disclosed its energy use.",
+        "source_url": "https://www.protectouraquifer.org/issues/xai-supercomputer"
       },
       "per_facility_reporting": {
         "status": "no",
@@ -257,11 +257,11 @@
       },
       "water_pledge": {
         "status": "partial",
-        "detail": "Committed to building an $80M wastewater recycling plant to supply its Memphis facility instead of aquifer water. Construction paused in April 2026; the company has said it will resume no later than Q1 2027. No company-wide water pledge.",
-        "source_url": "https://www.datacenterdynamics.com/en/news/spacexai-to-restart-work-on-wastewater-treatment-facility-to-serve-memphis-data-centers-by-q1-2027/"
+        "detail": "Building a wastewater recycling plant to supply its Memphis facility. Work was put on hold in April 2026 and was reported as resuming in December 2026. No company-wide water pledge.",
+        "source_url": "https://www.wsmv.com/2026/12/22/work-resumes-spacexsis-graywater-recycling-plant-southwest-memphis/"
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "mistral",
@@ -274,14 +274,14 @@
         "source_url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai"
       },
       "energy_usage": {
-        "status": "yes",
-        "detail": "Published energy data and greenhouse gas emissions (20.4 kt CO2e for Mistral Large 2 training + 18 months of use) via comprehensive lifecycle analysis.",
+        "status": "no",
+        "detail": "No energy consumption, PUE or renewable electricity figures published. Its 2025 lifecycle analysis reports greenhouse gas emissions (20.4 kt CO2e for Mistral Large 2 training and 18 months of use) but gives no energy figure.",
         "source_url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai"
       },
       "per_facility_reporting": {
         "status": "no",
-        "detail": "Operates a 40 MW facility in Essonne, France and is building data centers in Sweden, but does not publish per-facility environmental breakdowns.",
-        "source_url": "https://www.businesswire.com/news/home/20250303970989/en/Fluidstack-Delivering-Europes-Largest-AI-Supercomputer-to-Mistral-AI-in-2025"
+        "detail": "No water or energy figures published for individual facilities. Describes its Mistral Compute infrastructure as using decarbonized energy.",
+        "source_url": "https://mistral.ai/news/mistral-compute"
       },
       "ai_specific_data": {
         "status": "yes",
@@ -294,7 +294,7 @@
         "source_url": null
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "cohere",
@@ -303,7 +303,7 @@
     "disclosures": {
       "water_usage": {
         "status": "no",
-        "detail": "No sustainability report or water usage data published as of October 2026.",
+        "detail": "No sustainability report or water usage data published as of January 2027.",
         "source_url": null
       },
       "energy_usage": {
@@ -313,8 +313,8 @@
       },
       "per_facility_reporting": {
         "status": "no",
-        "detail": "Not applicable — Cohere does not operate its own data centers.",
-        "source_url": null
+        "detail": "No facility-level data published. Cohere does not operate the data centers it uses.",
+        "source_url": "https://ised-isde.canada.ca/site/strategic-environmental-assessment/en/strategic-response-fund-cohere-compute-expansion-project-public-statement"
       },
       "ai_specific_data": {
         "status": "no",
@@ -327,7 +327,7 @@
         "source_url": null
       }
     },
-    "last_updated": "2026-10-30"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "alibaba",
@@ -360,7 +360,7 @@
         "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800880.pdf"
       }
     },
-    "last_updated": "2026-10-31"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "baidu",
@@ -393,7 +393,7 @@
         "source_url": "https://esgs.cdn.bcebos.com/2026/05/17/05/080532d06118abd0b715365f9ae46689.pdf"
       }
     },
-    "last_updated": "2026-10-31"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "bytedance",
@@ -402,7 +402,7 @@
     "disclosures": {
       "water_usage": {
         "status": "no",
-        "detail": "No sustainability report or water usage data published as of October 2026.",
+        "detail": "No sustainability report or water usage data published as of January 2027.",
         "source_url": null
       },
       "energy_usage": {
@@ -426,7 +426,7 @@
         "source_url": "https://www.bytedance.com/en/newsroom/carbon-neutrality-2030"
       }
     },
-    "last_updated": "2026-10-31"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "deepseek",
@@ -435,7 +435,7 @@
     "disclosures": {
       "water_usage": {
         "status": "no",
-        "detail": "No sustainability report or water usage data published as of October 2026.",
+        "detail": "No sustainability report or water usage data published as of January 2027.",
         "source_url": null
       },
       "energy_usage": {
@@ -459,7 +459,7 @@
         "source_url": null
       }
     },
-    "last_updated": "2026-10-31"
+    "last_updated": "2027-01-01"
   },
   {
     "id": "tencent",
@@ -492,6 +492,6 @@
         "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901285.pdf"
       }
     },
-    "last_updated": "2026-10-31"
+    "last_updated": "2027-01-01"
   }
 ]
