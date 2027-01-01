@@ -54,7 +54,7 @@
       },
       "ai_specific_data": {
         "status": "partial",
-        "detail": "Publishes modeled estimates of 0.16 to 0.60 Wh of electricity and 0.0 to 0.067 ml of cooling water for a typical query to some of the largest large language models, based on a Microsoft research study; its 2026 sustainability report also gives 0.29 Wh for one Copilot summarization task. Does not publish measured totals or averages for Copilot or OpenAI workloads.",
+        "detail": "Publishes modeled estimates of 0.16 to 0.60 Wh of electricity and 0.0 to 0.067 ml of cooling water for a typical query to some of the largest large language models, based on a Microsoft research study. Does not publish measured totals or averages for Copilot or OpenAI workloads.",
         "source_url": "https://www.microsoft.com/en-us/microsoft-cloud/blog/2026/06/15/scaling-ai-with-8-to-20x-energy-efficiency/"
       },
       "water_pledge": {
